@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張振興伉儷書院 · 科學教育-化學科互動實驗室</title>
+    <!-- 引入 Font Awesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans TC', sans-serif;
+            background: linear-gradient(145deg, #d8efe5 0%, #b8dace 100%);
+            color: #1a3e32;
+            line-height: 1.5;
+        }
+
+        /* 簡化後的頁首 - 已移除Logo及柴灣字樣 */
+        .header {
+            background: #0b3b2f;
+            background-image: radial-gradient(circle at 10% 30%, #2a7a5e, #06382c);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-bottom: 6px solid #f3b33d;
+            box-shadow: 0 8px 20px rgba(0, 40, 20, 0.3);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #1e5e4a;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header .sub {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: #f4c542;
+            color: #1e3a1e;
+            padding: 0.3rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: inset 0 -2px 0 #b57c1a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .sim-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 20px 30px -12px #1f543e;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sim-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -15px #0a392b;
+            border-color: #f3b33d;
+        }
+
+        .sim-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #f3b33d, #f5d36c);
+            border-radius: 30px 30px 0 0;
+        }
+
+        .sim-card h2 {
+            color: #1b4e3a;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            border-left: 8px solid #f3b33d;
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sim-card h2 i {
+            color: #f3b33d;
+            font-size: 1.6rem;
+        }
+
+        .sim-area {
+            background: #ecf7f0;
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin: 0.5rem 0 0.8rem;
+            border: 2px solid #9bc0aa;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .control-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0.8rem 0 0.5rem;
+            align-items: center;
+            background: rgba(255,255,240,0.5);
+            padding: 10px;
+            border-radius: 40px;
+        }
+
+        button {
+            background: #227455;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            border-bottom: 4px solid #0d4633;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 8px rgba(0,60,30,0.2);
+        }
+
+        button:hover {
+            background: #2b966d;
+            transform: scale(0.98);
+        }
+
+        input[type=range] {
+            width: 140px;
+            height: 8px;
+            background: #c8e0d3;
+            border-radius: 10px;
+            -webkit-appearance: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #f3b33d;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid #1e5e3f;
+            box-shadow: 0 2px 8px #b5761a;
+        }
+
+        .meter {
+            width: 100%;
+            height: 25px;
+            background: #dbede3;
+            border-radius: 30px;
+            margin: 10px 0;
+            overflow: hidden;
+            border: 2px solid #39855c;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f0c45a, #f57c3a);
+            transition: width 0.2s;
+            border-radius: 30px;
+        }
+
+        .indicator {
+            font-weight: 700;
+            color: #1f6545;
+            background: #fbf3da;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 5px 0;
+            border: 1px solid #d4b97b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        .color-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            border: 4px solid white;
+            box-shadow: 0 6px 12px rgba(0,40,20,0.3);
+            transition: background 0.2s;
+            margin: 8px auto;
+        }
+
+        .flame-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 10px 18px currentColor);
+            transition: color 0.2s, text-shadow 0.2s;
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        /* 電解裝置圖 */
+        .electrolysis-cell {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            background: #c2d5cc;
+            padding: 10px;
+            border-radius: 40px;
+            border: 2px solid #467a60;
+        }
+        .electrode {
+            width: 30px;
+            height: 60px;
+            background: #b0a99a;
+            border-radius: 15px;
+            border: 2px solid #5e4b3c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #2b3a2b;
+        }
+        .beaker {
+            width: 100px;
+            height: 70px;
+            background: #eaf2e9;
+            border-radius: 0 0 60px 60px;
+            border: 3px solid #5f7b6e;
+            border-top: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #1a472a;
+        }
+
+        /* 離子配對上下方格 */
+        .ion-pair-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .ion-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            min-height: 70px;
+            background: #e0f0e5;
+            padding: 10px;
+            border-radius: 25px;
+        }
+        .ion-item {
+            background: #fcf9e8;
+            padding: 6px 12px;
+            border-radius: 40px;
+            border: 2px solid #39855c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 2px 5px rgba(0,60,30,0.15);
+            font-size: 0.85rem;
+        }
+        .ion-item.selected {
+            background: #f3d37c;
+            border-color: #c98500;
+        }
+        .ion-item.matched {
+            background: #a5d6b0;
+            border-color: #1d6b3c;
+            opacity: 0.6;
+            pointer-events: none;
+            text-decoration: line-through 1px #1d6b3c;
+        }
+
+        /* 酸鹼強弱配對樣式 */
+        .acidbase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+        .acidbase-item {
+            background: #f4e6c0;
+            padding: 12px;
+            border-radius: 30px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid #aa8e5a;
+            font-weight: 600;
+        }
+        .acidbase-item.selected {
+            background: #f3d37c;
+            border-color: #c98500;
+        }
+        .acidbase-item.matched {
+            background: #a5d6b0;
+            border-color: #1d6b3c;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .reaction-bubbles {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .bubble {
+            width: 14px;
+            height: 14px;
+            background: #8fcbff;
+            border-radius: 50%;
+            animation: bubble 0.9s infinite alternate;
+        }
+        @keyframes bubble {
+            0% { transform: translateY(0); opacity: 0.5; }
+            100% { transform: translateY(-15px); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #1f6545;
+            font-weight: 500;
+            background: rgba(255,255,255,0.5);
+            margin-top: 2rem;
+            border-radius: 60px 60px 0 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 簡化後的頁首：無Logo，無柴灣字樣 -->
+    <div class="header">
+        <h1>張振興伉儷書院</h1>
+        <div class="sub">
+            <span class="badge">科學教育·化學科 互動實驗室</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sim-grid">
+            <!-- 1. 酸鹼中和 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-flask"></i> 酸鹼中和</h2>
+                <div class="sim-area">
+                    <div style="display:flex; flex-direction:column; align-items:center;">
+                        <div class="color-box" id="phColor" style="background:#4dff4d;"></div>
+                        <div style="display:flex; width:100%; height:20px; margin:10px 0; border-radius:30px; overflow:hidden; border:2px solid #2b5d44;">
+                            <div style="flex:1; background:#ff4d4d;"></div><div style="flex:1; background:#ffa64d;"></div>
+                            <div style="flex:1; background:#ffff4d;"></div><div style="flex:1; background:#4dff4d;"></div>
+                            <div style="flex:1; background:#4da6ff;"></div><div style="flex:1; background:#4d4dff;"></div>
+                            <div style="flex:1; background:#b84dff;"></div>
+                        </div>
+                        <span class="indicator" id="phValue">pH = 7.0 中性</span>
+                    </div>
+                </div>
+                <div class="control-panel">
+                    <input type="range" id="phSlider" min="0" max="14" value="7" step="0.1">
+                    <button id="resetPh"><i class="fas fa-undo-alt"></i> 重置中性</button>
+                </div>
+            </div>
+
+            <!-- 2. 金屬活性 + 稀酸反應 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-bolt"></i> 金屬活性 + 稀酸</h2>
+                <div class="sim-area" style="text-align:center;">
+                    <div id="bubbleContainer" style="min-height:60px; display:flex; gap:5px; flex-wrap:wrap; justify-content:center; align-items:flex-end;"></div>
+                    <div style="display:flex; gap:12px; justify-content:center; margin:12px 0;">
+                        <button class="metal-btn" data-metal="mg"><i class="fas fa-star"></i> 鎂 Mg</button>
+                        <button class="metal-btn" data-metal="zn"><i class="fas fa-star"></i> 鋅 Zn</button>
+                        <button class="metal-btn" data-metal="cu"><i class="fas fa-star"></i> 銅 Cu</button>
+                    </div>
+                    <span id="reactionRate" class="indicator"><i class="fas fa-chart-line"></i> 反應速率: —</span>
+                    <span id="acidReactionDesc" class="indicator" style="margin-top:8px;">加入稀酸 HCl</span>
+                </div>
+            </div>
+
+            <!-- 3. 導電度 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-lightbulb"></i> 導電度</h2>
+                <div class="sim-area" style="align-items:center;">
+                    <div style="font-size:3.5rem; transition:0.2s;" id="bulb">💡</div>
+                    <span class="indicator" id="conductText">低導電</span>
+                    <input type="range" id="concSlider" min="0" max="100" value="20">
+                </div>
+            </div>
+
+            <!-- 4. 焰色試驗 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-fire"></i> 焰色反應</h2>
+                <div class="sim-area" style="align-items:center;">
+                    <div class="flame-icon" id="flame">🔥</div>
+                    <div class="control-panel" style="justify-content:center; flex-wrap:wrap;">
+                        <button class="flame-btn" data-color="#ff4d4d" data-name="鋰 Li (洋紅)">鋰 Li</button>
+                        <button class="flame-btn" data-color="#ffd700" data-name="鈉 Na (金黃)">鈉 Na</button>
+                        <button class="flame-btn" data-color="#b84dff" data-name="鉀 K (淺紫)">鉀 K</button>
+                        <button class="flame-btn" data-color="#2ecc71" data-name="銅 Cu (翠綠)">銅 Cu</button>
+                        <button class="flame-btn" data-color="#ff7f50" data-name="鈣 Ca (橙紅)">鈣 Ca</button>
+                    </div>
+                    <span class="indicator" id="flameText">點擊金屬鹽改變火焰</span>
+                </div>
+            </div>
+
+            <!-- 5. 反應速率柱狀圖 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-chart-bar"></i> 速率柱狀圖</h2>
+                <div class="sim-area">
+                    <div style="display:flex; justify-content:space-around; align-items:flex-end; height:140px; margin:10px 0;">
+                        <div style="text-align:center;"><div id="barTemp" style="width:35px; height:60px; background:#f39c12; border-radius:8px 8px 0 0;"></div><span style="font-size:0.8rem;">溫度</span></div>
+                        <div style="text-align:center;"><div id="barConc" style="width:35px; height:60px; background:#f39c12; border-radius:8px 8px 0 0;"></div><span style="font-size:0.8rem;">濃度</span></div>
+                        <div style="text-align:center;"><div id="barSurface" style="width:35px; height:60px; background:#f39c12; border-radius:8px 8px 0 0;"></div><span style="font-size:0.8rem;">表面積</span></div>
+                        <div style="text-align:center;"><div id="barCatalyst" style="width:35px; height:40px; background:#3498db; border-radius:8px 8px 0 0;"></div><span style="font-size:0.8rem;">催化劑</span></div>
+                        <div style="text-align:center;"><div id="barTotal" style="width:35px; height:80px; background:#e67e22; border-radius:8px 8px 0 0;"></div><span style="font-size:0.8rem;">總速率</span></div>
+                    </div>
+                    <div class="control-panel" style="gap:8px;">
+                        <span style="font-size:0.8rem;">🌡️溫度</span><input type="range" id="tempBar" min="0" max="100" value="50" style="width:100px;">
+                        <span style="font-size:0.8rem;">🧪濃度</span><input type="range" id="concBar" min="0" max="100" value="50" style="width:100px;">
+                        <span style="font-size:0.8rem;">🧱表面積</span><input type="range" id="surfaceBar" min="0" max="100" value="50" style="width:100px;">
+                        <span style="font-size:0.8rem;">⚡催化劑</span>
+                        <select id="catalystBar" style="padding:3px 8px; border-radius:30px;"><option value="1">無</option><option value="1.5">MnO₂</option><option value="2">酵素</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 電解產物因素 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-bolt"></i> 電解產物因素</h2>
+                <div class="sim-area">
+                    <div class="electrolysis-cell">
+                        <div class="electrode">惰性<br>電極</div>
+                        <div class="beaker" id="electrolyteBeaker">NaCl(aq)</div>
+                        <div class="electrode">惰性<br>電極</div>
+                    </div>
+                    <div style="display:flex; gap:15px; justify-content:center; margin:10px 0;">
+                        <select id="electrolyteSelect" style="padding:5px; border-radius:30px;">
+                            <option value="NaCl">NaCl(aq) 氯化鈉</option>
+                            <option value="CuSO4">CuSO₄(aq) 硫酸銅</option>
+                            <option value="Na2SO4">Na₂SO₄(aq) 硫酸鈉</option>
+                        </select>
+                        <select id="electrodeSelect" style="padding:5px; border-radius:30px;">
+                            <option value="inert">惰性電極 (石墨/Pt)</option>
+                            <option value="copper">銅電極 (活性)</option>
+                        </select>
+                    </div>
+                    <div id="electrolysisProduct" class="indicator" style="text-align:center;">陰極: H₂ │ 陽極: Cl₂</div>
+                    <span id="electrolysisExplain" style="font-size:0.85rem; margin-top:5px;">電極/離子種類決定產物</span>
+                </div>
+            </div>
+
+            <!-- 7. 烴燃燒 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-gas-pump"></i> 烴燃燒</h2>
+                <div class="sim-area">
+                    <select id="fuelSelect" style="padding:8px; border-radius:40px;">
+                        <option value="甲烷">甲烷 CH₄ (烷烴)</option>
+                        <option value="乙烷">乙烷 C₂H₆ (烷烴)</option>
+                        <option value="丙烷">丙烷 C₃H₈ (烷烴)</option>
+                        <option value="乙烯">乙烯 C₂H₄ (烯烴)</option>
+                        <option value="丙烯">丙烯 C₃H₆ (烯烴)</option>
+                        <option value="丁烯">丁烯 C₄H₈ (烯烴)</option>
+                    </select>
+                    <div class="meter"><div id="co2Meter" class="meter-fill" style="width:30%"></div></div>
+                    <span id="fuelType" class="indicator">烷烴</span>
+                    <span id="combustionExplain" class="indicator" style="margin-top:8px;">碳氫比↑ → CO₂排放↑</span>
+                </div>
+            </div>
+
+            <!-- 8. 強酸 vs 弱酸 + 鎂反應 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-flask"></i> 強酸 vs 弱酸 + Mg</h2>
+                <div class="sim-area">
+                    <select id="acidSelect" style="padding:6px; border-radius:40px;">
+                        <option value="HCl">HCl (強酸)</option><option value="CH3COOH">CH₃COOH (弱酸)</option>
+                    </select>
+                    <div class="meter"><div id="acidMeter" class="meter-fill" style="width:50%"></div></div>
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                        <span id="acidPH" class="indicator">pH = 1.0</span>
+                        <span id="acidConduct" class="indicator">導電度: 高</span>
+                    </div>
+                    <button id="addWater" style="margin:8px 0; padding:0.4rem 1rem;"><i class="fas fa-water"></i> 加水稀釋</button>
+                    <span>稀釋倍數 <span id="diluteFactor">1</span></span>
+                    <div style="margin-top:12px; border-top:2px dashed #6a9c84; padding-top:12px;">
+                        <span class="indicator">與鎂反應:</span>
+                        <div style="display:flex; gap:15px; margin-top:8px;">
+                            <button id="mgTest">測試反應</button>
+                            <span id="mgResult" class="indicator">點擊測試</span>
+                        </div>
+                        <div id="mgBubbles" style="display:flex; gap:5px; min-height:25px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. 官能基配對 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-puzzle-piece"></i> 官能基配對</h2>
+                <div class="sim-area">
+                    <div id="fgContainer" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                    <div id="dropZoneContainer" style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;"></div>
+                    <span id="pairResult" class="indicator">❌ 未完成</span>
+                    <button id="resetFGGame"><i class="fas fa-redo-alt"></i> 重置</button>
+                </div>
+            </div>
+
+            <!-- 10. 金屬離子 + NaOH -->
+            <div class="sim-card">
+                <h2><i class="fas fa-tint"></i> 離子 + NaOH</h2>
+                <div class="sim-area">
+                    <select id="metalIonSelect" style="padding:6px; border-radius:40px;">
+                        <option value="Cu2+">Cu²⁺ 銅離子</option><option value="Fe2+">Fe²⁺ 亞鐵</option>
+                        <option value="Fe3+">Fe³⁺ 鐵</option><option value="Al3+">Al³⁺ 鋁</option>
+                        <option value="Zn2+">Zn²⁺ 鋅</option><option value="Ca2+">Ca²⁺ 鈣</option>
+                    </select>
+                    <div style="display:flex; gap:12px; margin:12px 0;">
+                        <button id="naohFew">數滴 NaOH</button>
+                        <button id="naohExcess">過量 NaOH</button>
+                        <div id="precipitateColor" style="width:45px; height:45px; border-radius:12px; background:#ddd; border:3px solid #3d6b4f;"></div>
+                    </div>
+                    <span id="precipitateDesc" class="indicator">無沉澱</span>
+                </div>
+            </div>
+
+            <!-- 11. 離子式與名稱配對 (20個) -->
+            <div class="sim-card">
+                <h2><i class="fas fa-font"></i> 離子配對 (20組)</h2>
+                <div class="sim-area" style="padding:0.8rem;">
+                    <div class="ion-pair-container">
+                        <div style="font-weight:bold; font-size:0.9rem;">🔹 離子式</div>
+                        <div id="ionFormRow" class="ion-row"></div>
+                        <div style="font-weight:bold; font-size:0.9rem;">🔸 離子名稱</div>
+                        <div id="ionNameRow" class="ion-row"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:12px;">
+                        <span id="ionMatchResult" class="indicator" style="font-size:0.8rem;">已配對 0/20</span>
+                        <button id="resetIonMatch" style="padding:0.3rem 1rem;"><i class="fas fa-undo"></i> 重來</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. 酸鹼滴定 (同濃度, 加入乙酸) -->
+            <div class="sim-card">
+                <h2><i class="fas fa-tachometer-alt"></i> 酸鹼滴定 (0.1M)</h2>
+                <div class="sim-area">
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+                        <select id="titrationAcidSelect" style="padding:4px; border-radius:30px;">
+                            <option value="HCl">HCl (強酸)</option>
+                            <option value="CH3COOH">CH₃COOH (弱酸)</option>
+                        </select>
+                        <span class="indicator" style="font-size:0.8rem;"><span id="acidVol">10.0</span> mL</span>
+                        <input type="range" id="titrantSlider" min="0" max="20" value="0" step="0.1" style="flex:1;">
+                        <span class="indicator" style="font-size:0.8rem;">NaOH 0.1M <span id="baseVol">0.0</span> mL</span>
+                    </div>
+                    <div class="meter"><div id="titrationMeter" class="meter-fill" style="width:0%"></div></div>
+                    <span id="titrationPH" class="indicator">pH = 1.0</span>
+                    <span id="endpoint" class="indicator">尚未達當量點</span>
+                </div>
+            </div>
+
+            <!-- 13. 酸鹼強弱配對 -->
+            <div class="sim-card">
+                <h2><i class="fas fa-balance-scale"></i> 酸鹼強弱配對</h2>
+                <div class="sim-area">
+                    <div class="acidbase-grid" id="acidbaseGridLeft"></div>
+                    <div class="acidbase-grid" id="acidbaseGridRight"></div>
+                    <span id="acidbaseResult" class="indicator">點擊左側物質，再點右側類別</span>
+                    <button id="resetAcidbase" style="margin-top:8px;"><i class="fas fa-redo-alt"></i> 重置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-flask"></i> 張振興伉儷書院 · 科學教育-化學科 <i class="fas fa-microscope"></i>
+    </footer>
+
+    <script>
+        (function() {
+            // 1. 酸鹼中和
+            const phSlider = document.getElementById('phSlider');
+            const phValue = document.getElementById('phValue');
+            const phColor = document.getElementById('phColor');
+            function updatePh() {
+                let ph = parseFloat(phSlider.value);
+                phValue.innerText = `pH = ${ph.toFixed(1)} ${ph<3?'強酸':ph<6?'弱酸':ph<8?'中性':ph<11?'弱鹼':'強鹼'}`;
+                if (ph < 2) phColor.style.background = '#ff4d4d';
+                else if (ph < 4) phColor.style.background = '#ffa64d';
+                else if (ph < 6) phColor.style.background = '#ffff4d';
+                else if (ph < 8) phColor.style.background = '#4dff4d';
+                else if (ph < 10) phColor.style.background = '#4da6ff';
+                else if (ph < 12) phColor.style.background = '#4d4dff';
+                else phColor.style.background = '#b84dff';
+            }
+            phSlider.addEventListener('input', updatePh);
+            document.getElementById('resetPh').addEventListener('click', ()=>{ phSlider.value=7; updatePh(); });
+            updatePh();
+
+            // 2. 金屬活性
+            const bubbleCont = document.getElementById('bubbleContainer');
+            const rateSpan = document.getElementById('reactionRate');
+            const acidDesc = document.getElementById('acidReactionDesc');
+            document.querySelectorAll('.metal-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let metal = e.target.dataset.metal;
+                    let rate = metal === 'mg' ? 25 : (metal === 'zn' ? 12 : 0);
+                    rateSpan.innerHTML = `<i class="fas fa-chart-line"></i> 反應速率: ${rate} 泡/秒`;
+                    acidDesc.innerText = metal==='cu' ? '銅與稀酸不反應' : '劇烈反應產生氫氣';
+                    bubbleCont.innerHTML = '';
+                    for (let i=0; i<rate; i++) {
+                        let b = document.createElement('div'); b.className = 'bubble'; bubbleCont.appendChild(b);
+                    }
+                });
+            });
+
+            // 3. 導電度
+            const bulb = document.getElementById('bulb');
+            const concSlider = document.getElementById('concSlider');
+            const conductText = document.getElementById('conductText');
+            concSlider.addEventListener('input', ()=>{
+                let val = concSlider.value;
+                bulb.style.filter = `brightness(${0.3+val/100*0.7})`;
+                conductText.innerText = val>70?'⚡高導電':(val>30?'🔸中導電':'🔹低導電');
+            });
+
+            // 4. 焰色試驗
+            const flame = document.getElementById('flame');
+            const flameText = document.getElementById('flameText');
+            document.querySelectorAll('.flame-btn').forEach(btn => {
+                btn.addEventListener('click', (e)=>{
+                    flame.style.color = e.target.dataset.color;
+                    flame.style.textShadow = `0 0 20px ${e.target.dataset.color}`;
+                    flameText.innerText = `🔥 ${e.target.dataset.name}`;
+                });
+            });
+
+            // 5. 速率柱狀圖
+            const tempBar = document.getElementById('tempBar');
+            const concBar = document.getElementById('concBar');
+            const surfaceBar = document.getElementById('surfaceBar');
+            const catalystBar = document.getElementById('catalystBar');
+            const barTemp = document.getElementById('barTemp');
+            const barConc = document.getElementById('barConc');
+            const barSurface = document.getElementById('barSurface');
+            const barCatalyst = document.getElementById('barCatalyst');
+            const barTotal = document.getElementById('barTotal');
+            function updateBars() {
+                let t=parseInt(tempBar.value), c=parseInt(concBar.value), s=parseInt(surfaceBar.value), cat=parseFloat(catalystBar.value);
+                barTemp.style.height = (30 + t*0.8)+'px'; barConc.style.height = (30 + c*0.8)+'px'; barSurface.style.height = (30 + s*0.8)+'px';
+                barCatalyst.style.height = (25 + cat*35)+'px'; barTotal.style.height = (30 + (t+c+s)/3*cat*1.2)+'px';
+            }
+            tempBar.addEventListener('input', updateBars); concBar.addEventListener('input', updateBars); surfaceBar.addEventListener('input', updateBars); catalystBar.addEventListener('change', updateBars); updateBars();
+
+            // 6. 電解產物因素
+            const electrolyteSelect = document.getElementById('electrolyteSelect');
+            const electrodeSelect = document.getElementById('electrodeSelect');
+            const productDiv = document.getElementById('electrolysisProduct');
+            const beaker = document.getElementById('electrolyteBeaker');
+            function updateElectrolysis() {
+                let electrolyte = electrolyteSelect.value;
+                let electrode = electrodeSelect.value;
+                beaker.innerText = electrolyte === 'NaCl' ? 'NaCl(aq)' : (electrolyte === 'CuSO4' ? 'CuSO₄(aq)' : 'Na₂SO₄(aq)');
+                let product = '';
+                if (electrolyte === 'NaCl') {
+                    product = electrode === 'inert' ? '陰極: H₂ │ 陽極: Cl₂' : '陰極: H₂ │ 陽極: 銅溶解?';
+                } else if (electrolyte === 'CuSO4') {
+                    product = electrode === 'inert' ? '陰極: Cu │ 陽極: O₂' : '陰極: Cu │ 陽極: Cu溶解';
+                } else {
+                    product = electrode === 'inert' ? '陰極: H₂ │ 陽極: O₂' : '陰極: H₂ │ 陽極: O₂';
+                }
+                productDiv.innerText = product;
+            }
+            electrolyteSelect.addEventListener('change', updateElectrolysis);
+            electrodeSelect.addEventListener('change', updateElectrolysis);
+            updateElectrolysis();
+
+            // 7. 烴燃燒
+            const fuelSelect = document.getElementById('fuelSelect');
+            const co2Meter = document.getElementById('co2Meter');
+            const fuelType = document.getElementById('fuelType');
+            const explain = document.getElementById('combustionExplain');
+            fuelSelect.addEventListener('change', ()=>{
+                let fuel = fuelSelect.value;
+                let co2 = {甲烷:28,乙烷:44,丙烷:62,乙烯:48,丙烯:64,丁烯:82}[fuel];
+                co2Meter.style.width = co2+'%';
+                let type = ['乙烯','丙烯','丁烯'].includes(fuel)?'烯烴':'烷烴';
+                fuelType.innerText = type;
+                explain.innerText = type + ' · 碳數↑ CO₂↑';
+            });
+
+            // 8. 強酸弱酸
+            const acidSelect = document.getElementById('acidSelect');
+            const acidMeter = document.getElementById('acidMeter');
+            const acidPH = document.getElementById('acidPH');
+            const acidConduct = document.getElementById('acidConduct');
+            const diluteSpan = document.getElementById('diluteFactor');
+            let dilute = 1;
+            function updateAcid() {
+                let isStrong = acidSelect.value === 'HCl';
+                let basePH = isStrong ? 1 : 3;
+                let ph = basePH + Math.log10(dilute)*0.3; ph = Math.min(6.5, Math.max(0.5, ph));
+                acidPH.innerText = `pH = ${ph.toFixed(2)}`; acidMeter.style.width = (ph/7*100)+'%';
+                acidConduct.innerText = `導電度: ${isStrong?'⚡高':'💧低'}`;
+            }
+            acidSelect.addEventListener('change', ()=>{ dilute=1; diluteSpan.innerText=1; updateAcid(); });
+            document.getElementById('addWater').addEventListener('click', ()=>{ dilute++; diluteSpan.innerText=dilute; updateAcid(); });
+            updateAcid();
+            document.getElementById('mgTest').addEventListener('click', ()=>{
+                let isStrong = acidSelect.value === 'HCl';
+                let bubbles = document.getElementById('mgBubbles'); bubbles.innerHTML = '';
+                let rate = isStrong ? 20 : 5;
+                for (let i=0; i<rate; i++) { let b=document.createElement('div'); b.className='bubble'; bubbles.appendChild(b); }
+                document.getElementById('mgResult').innerText = isStrong ? '劇烈反應' : '緩慢反應';
+            });
+
+            // 9. 官能基配對
+            const fgPairs = [
+                {fg:'-OH', mol:'乙醇'},{fg:'-COOH', mol:'乙酸'},{fg:'-NH₂', mol:'甲胺'},{fg:'-CHO', mol:'乙醛'},
+                {fg:'-CO-', mol:'丙酮'},{fg:'-O-', mol:'乙醚'},{fg:'-COO-', mol:'乙酸乙酯'},{fg:'-C=C-', mol:'乙烯'}
+            ];
+            let matchedFG = new Array(8).fill(false);
+            const fgContainer = document.getElementById('fgContainer');
+            const dropZoneContainer = document.getElementById('dropZoneContainer');
+            const pairResult = document.getElementById('pairResult');
+            function renderFG() {
+                fgContainer.innerHTML = ''; dropZoneContainer.innerHTML = '';
+                fgPairs.forEach((p,i)=>{
+                    let d = document.createElement('div'); d.textContent = p.fg; d.draggable = true; d.className = 'fg-item';
+                    d.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain', i));
+                    fgContainer.appendChild(d);
+                    let dz = document.createElement('div'); dz.textContent = p.mol; dz.className = 'drop-zone';
+                    dz.addEventListener('dragover', e=>e.preventDefault());
+                    dz.addEventListener('drop', e=>{
+                        e.preventDefault();
+                        let dragIdx = e.dataTransfer.getData('text/plain');
+                        if (parseInt(dragIdx) === i && !matchedFG[i]) {
+                            matchedFG[i]=true; dz.classList.add('dropped'); dz.textContent = '✅ '+p.mol;
+                            let cnt = matchedFG.filter(v=>v).length;
+                            pairResult.innerHTML = cnt===8?'🎉 完美！':`✅ 配對 ${cnt}/8`;
+                        }
+                    });
+                    dropZoneContainer.appendChild(dz);
+                });
+            }
+            renderFG();
+            document.getElementById('resetFGGame').addEventListener('click', ()=>{ matchedFG.fill(false); renderFG(); pairResult.innerHTML='❌ 未完成'; });
+
+            // 10. 金屬離子+NaOH
+            const metalSelect = document.getElementById('metalIonSelect');
+            const precColor = document.getElementById('precipitateColor');
+            const precDesc = document.getElementById('precipitateDesc');
+            function updatePrecipitate() {
+                let ion = metalSelect.value;
+                let color = '#f0f0f0', desc = '無沉澱';
+                if (ion === 'Cu2+') { color='#1E90FF'; desc='藍色沉澱 Cu(OH)₂，過量不溶'; }
+                else if (ion === 'Fe2+') { color='#5F9F4F'; desc='淺綠色沉澱 Fe(OH)₂，過量不溶'; }
+                else if (ion === 'Fe3+') { color='#B55A30'; desc='紅棕色沉澱 Fe(OH)₃，過量不溶'; }
+                else if (ion === 'Al3+') { color='#f0f0f0'; desc='白色沉澱，過量溶解'; }
+                else if (ion === 'Zn2+') { color='#f0f0f0'; desc='白色沉澱，過量溶解'; }
+                else if (ion === 'Ca2+') { color='#f0f0f0'; desc='白色沉澱 Ca(OH)₂微溶'; }
+                precColor.style.background = color; precDesc.innerText = desc;
+            }
+            document.getElementById('naohFew').addEventListener('click', updatePrecipitate);
+            document.getElementById('naohExcess').addEventListener('click', updatePrecipitate);
+
+            // 11. 離子配對20個
+            const ionList = [
+                {form:'Na⁺', name:'鈉 Sodium'},{form:'K⁺', name:'鉀 Potassium'},{form:'Ca²⁺', name:'鈣 Calcium'},{form:'Mg²⁺', name:'鎂 Magnesium'},
+                {form:'Al³⁺', name:'鋁 Aluminum'},{form:'NH₄⁺', name:'銨 Ammonium'},{form:'Cl⁻', name:'氯 Chloride'},{form:'OH⁻', name:'氫氧根 Hydroxide'},
+                {form:'NO₃⁻', name:'硝酸根 Nitrate'},{form:'SO₄²⁻', name:'硫酸根 Sulfate'},{form:'CO₃²⁻', name:'碳酸根 Carbonate'},{form:'PO₄³⁻', name:'磷酸根 Phosphate'},
+                {form:'CH₃COO⁻', name:'乙酸根 Acetate'},{form:'Fe²⁺', name:'亞鐵 Iron(II)'},{form:'Fe³⁺', name:'鐵 Iron(III)'},{form:'Cu²⁺', name:'銅 Copper(II)'},
+                {form:'Zn²⁺', name:'鋅 Zinc'},{form:'Ag⁺', name:'銀 Silver'},{form:'Ba²⁺', name:'鋇 Barium'},{form:'Pb²⁺', name:'鉛 Lead'}
+            ];
+            let ionForms = ionList.map(i=>i.form);
+            let ionNames = ionList.map(i=>i.name);
+            let ionMatched = new Array(20).fill(false);
+            let selectedFormIdx = null;
+            const ionFormRow = document.getElementById('ionFormRow');
+            const ionNameRow = document.getElementById('ionNameRow');
+            const ionMatchResult = document.getElementById('ionMatchResult');
+            function renderIonMatch() {
+                ionFormRow.innerHTML = ''; ionNameRow.innerHTML = '';
+                ionForms.forEach((f, idx)=>{
+                    let btn = document.createElement('div'); btn.className = 'ion-item'; btn.textContent = f;
+                    if (ionMatched[idx]) btn.classList.add('matched');
+                    btn.addEventListener('click', ()=>{
+                        if (ionMatched[idx]) return;
+                        document.querySelectorAll('.ion-item').forEach(el=>el.classList.remove('selected'));
+                        selectedFormIdx = idx;
+                        btn.classList.add('selected');
+                    });
+                    ionFormRow.appendChild(btn);
+                });
+                ionNames.forEach((n, idx)=>{
+                    let btn = document.createElement('div'); btn.className = 'ion-item'; btn.textContent = n;
+                    if (ionMatched[idx]) btn.classList.add('matched');
+                    btn.addEventListener('click', ()=>{
+                        if (ionMatched[idx]) return;
+                        if (selectedFormIdx !== null && selectedFormIdx === idx) {
+                            ionMatched[idx] = true;
+                            ionMatchResult.innerText = `已配對 ${ionMatched.filter(v=>v).length}/20`;
+                            renderIonMatch();
+                            selectedFormIdx = null;
+                        } else {
+                            alert('請先點選正確對應的離子式');
+                        }
+                    });
+                    ionNameRow.appendChild(btn);
+                });
+            }
+            renderIonMatch();
+            document.getElementById('resetIonMatch').addEventListener('click', ()=>{ ionMatched.fill(false); selectedFormIdx=null; renderIonMatch(); ionMatchResult.innerText='已配對 0/20'; });
+
+            // 12. 酸鹼滴定
+            const titrantSlider = document.getElementById('titrantSlider');
+            const acidVol = document.getElementById('acidVol');
+            const baseVol = document.getElementById('baseVol');
+            const titrationPH = document.getElementById('titrationPH');
+            const endpointSpan = document.getElementById('endpoint');
+            const titrationMeter = document.getElementById('titrationMeter');
+            const titrationAcidSelect = document.getElementById('titrationAcidSelect');
+            function updateTitration() {
+                let base = parseFloat(titrantSlider.value);
+                baseVol.innerText = base.toFixed(1);
+                let acidType = titrationAcidSelect.value;
+                let remainingAcid = Math.max(0, 10.0 - base);
+                let ph;
+                if (acidType === 'HCl') {
+                    ph = remainingAcid > 0 ? 1 + (10-remainingAcid)/15 : 7 + (base-10)*0.4;
+                } else {
+                    ph = remainingAcid > 0 ? 2.8 + (10-remainingAcid)/30 : 8.2 + (base-10)*0.2;
+                }
+                ph = Math.min(13, Math.max(0.5, ph));
+                titrationPH.innerText = `pH = ${ph.toFixed(2)}`;
+                titrationMeter.style.width = (base/20*100)+'%';
+                endpointSpan.innerText = Math.abs(base-10) < 0.3 ? '🎯 達當量點' : '⏳ 尚未達當量點';
+            }
+            titrantSlider.addEventListener('input', updateTitration);
+            titrationAcidSelect.addEventListener('change', updateTitration);
+            updateTitration();
+
+            // 13. 酸鹼強弱配對
+            const acidbaseLeft = document.getElementById('acidbaseGridLeft');
+            const acidbaseRight = document.getElementById('acidbaseGridRight');
+            const acidbaseResult = document.getElementById('acidbaseResult');
+            const resetAcidbase = document.getElementById('resetAcidbase');
+            const substances = [
+                { name: 'HCl', category: '強酸' },
+                { name: 'HNO₃', category: '強酸' },
+                { name: 'H₂SO₄', category: '強酸' },
+                { name: 'CH₃COOH', category: '弱酸' },
+                { name: 'H₂CO₃', category: '弱酸' },
+                { name: 'NaOH', category: '強鹼' },
+                { name: 'KOH', category: '強鹼' },
+                { name: 'NH₃', category: '弱鹼' }
+            ];
+            let selectedSubIdx = null;
+            let matchedAB = new Array(substances.length).fill(false);
+            function renderAcidbase() {
+                acidbaseLeft.innerHTML = ''; acidbaseRight.innerHTML = '';
+                substances.forEach((sub, idx) => {
+                    if (matchedAB[idx]) return;
+                    let btn = document.createElement('div'); btn.className = 'acidbase-item'; btn.textContent = sub.name;
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('#acidbaseGridLeft .acidbase-item').forEach(el => el.classList.remove('selected'));
+                        selectedSubIdx = idx;
+                        btn.classList.add('selected');
+                    });
+                    acidbaseLeft.appendChild(btn);
+                });
+                const categories = ['強酸', '弱酸', '強鹼', '弱鹼'];
+                categories.forEach(cat => {
+                    let btn = document.createElement('div'); btn.className = 'acidbase-item'; btn.textContent = cat;
+                    btn.addEventListener('click', () => {
+                        if (selectedSubIdx !== null && substances[selectedSubIdx].category === cat && !matchedAB[selectedSubIdx]) {
+                            matchedAB[selectedSubIdx] = true;
+                            acidbaseResult.innerText = `✅ 正確！剩餘 ${matchedAB.filter(v=>!v).length} 項`;
+                            renderAcidbase();
+                            selectedSubIdx = null;
+                        } else {
+                            alert('配對錯誤');
+                        }
+                    });
+                    acidbaseRight.appendChild(btn);
+                });
+            }
+            renderAcidbase();
+            resetAcidbase.addEventListener('click', () => { matchedAB.fill(false); selectedSubIdx=null; renderAcidbase(); acidbaseResult.innerText='點擊左側物質，再點右側類別'; });
+        })();
+    </script>
+    <style>
+        .fg-item { background:#b7e0c4; padding:6px 14px; border-radius:40px; cursor:grab; border:2px solid #1b6e46; font-size:0.9rem; }
+        .drop-zone { background:#f4e6c0; padding:6px 14px; border-radius:40px; border:3px dashed #aa8e5a; font-size:0.9rem; }
+        .dropped { background:#c8e6c8; border-color:#2e7d5e; }
+    </style>
+</body>
+</html>
